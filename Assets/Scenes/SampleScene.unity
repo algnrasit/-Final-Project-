@@ -269,8 +269,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b1c2d3e4f5a60718293a4b5c6d7e8f10, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _target: {fileID: 1000000012}
-  _offset: {x: 0, y: 10, z: -10}
 --- !u!1 &410087039
 GameObject:
   m_ObjectHideFlags: 0
@@ -696,13 +694,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 1000000011}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3cdcfec47cd010c4499a279bbd5fa3f5, type: 3}
+  m_Script: {fileID: 11500000, guid: fc9a80af1d764893bc32b23a646ca863, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _moveSpeed: 6
-  _jumpForce: 8.5
-  _extraGravity: 18
-  _maxEnergy: 100
+  moveSpeed: 6
+  jumpForce: 5
+  maxHealth: 100
+  startHealth: 100
+  fallLimitY: -10
 --- !u!1 &1000000101
 GameObject:
   m_ObjectHideFlags: 0
@@ -1037,10 +1036,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 1000000201}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 93f9b9df22bd0e340b92f6c1e03fa532, type: 3}
+  m_Script: {fileID: 11500000, guid: 1103aaad637f443fa489053c7e6495b6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _damage: 30
+  damage: 20
 --- !u!1 &1000000211
 GameObject:
   m_ObjectHideFlags: 0
@@ -1159,10 +1158,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 1000000211}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 93f9b9df22bd0e340b92f6c1e03fa532, type: 3}
+  m_Script: {fileID: 11500000, guid: 1103aaad637f443fa489053c7e6495b6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _damage: 30
+  damage: 20
 --- !u!1 &1000000221
 GameObject:
   m_ObjectHideFlags: 0
@@ -1282,10 +1281,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 1000000221}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 93f9b9df22bd0e340b92f6c1e03fa532, type: 3}
+  m_Script: {fileID: 11500000, guid: 1103aaad637f443fa489053c7e6495b6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _damage: 30
+  damage: 20
 --- !u!114 &1000000227
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1298,8 +1297,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c1d2e3f4a5b60718293a4b5c6d7e8f20, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _speed: 2.5
-  _distance: 2.5
 --- !u!1 &1000000231
 GameObject:
   m_ObjectHideFlags: 0
@@ -1418,10 +1415,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 1000000231}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 93f9b9df22bd0e340b92f6c1e03fa532, type: 3}
+  m_Script: {fileID: 11500000, guid: 1103aaad637f443fa489053c7e6495b6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _damage: 30
+  damage: 20
 --- !u!1 &1000000241
 GameObject:
   m_ObjectHideFlags: 0
@@ -1541,10 +1538,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 1000000241}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 93f9b9df22bd0e340b92f6c1e03fa532, type: 3}
+  m_Script: {fileID: 11500000, guid: 1103aaad637f443fa489053c7e6495b6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _damage: 30
+  damage: 20
 --- !u!114 &1000000247
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1557,8 +1554,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c1d2e3f4a5b60718293a4b5c6d7e8f20, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _speed: 3
-  _distance: 2
 --- !u!1 &1000000251
 GameObject:
   m_ObjectHideFlags: 0
@@ -1677,10 +1672,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 1000000251}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 93f9b9df22bd0e340b92f6c1e03fa532, type: 3}
+  m_Script: {fileID: 11500000, guid: 1103aaad637f443fa489053c7e6495b6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _damage: 30
+  damage: 20
 --- !u!1 &1000000261
 GameObject:
   m_ObjectHideFlags: 0
@@ -1799,10 +1794,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 1000000261}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 93f9b9df22bd0e340b92f6c1e03fa532, type: 3}
+  m_Script: {fileID: 11500000, guid: 1103aaad637f443fa489053c7e6495b6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _damage: 30
+  damage: 20
 --- !u!1 &1000000271
 GameObject:
   m_ObjectHideFlags: 0
@@ -1922,10 +1917,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 1000000271}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 93f9b9df22bd0e340b92f6c1e03fa532, type: 3}
+  m_Script: {fileID: 11500000, guid: 1103aaad637f443fa489053c7e6495b6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _damage: 30
+  damage: 20
 --- !u!114 &1000000277
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1938,8 +1933,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c1d2e3f4a5b60718293a4b5c6d7e8f20, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _speed: 3.5
-  _distance: 2.8
 --- !u!1 &1000000281
 GameObject:
   m_ObjectHideFlags: 0
@@ -2058,10 +2051,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 1000000281}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 93f9b9df22bd0e340b92f6c1e03fa532, type: 3}
+  m_Script: {fileID: 11500000, guid: 1103aaad637f443fa489053c7e6495b6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _damage: 30
+  damage: 20
 --- !u!1 &1000000291
 GameObject:
   m_ObjectHideFlags: 0
@@ -2180,10 +2173,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 1000000291}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 93f9b9df22bd0e340b92f6c1e03fa532, type: 3}
+  m_Script: {fileID: 11500000, guid: 1103aaad637f443fa489053c7e6495b6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _damage: 30
+  damage: 20
 --- !u!1 &1000000301
 GameObject:
   m_ObjectHideFlags: 0
@@ -2302,11 +2295,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 1000000301}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 00a2e7a899f5c4f4099edc4fd7e09e56, type: 3}
+  m_Script: {fileID: 11500000, guid: e83064d89e584409a9215a76d40bc96c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _itemName: Energy Crystal
-  _bonusAmount: 20
+  crystalName: Blue Crystal
+  healAmount: 25
+  spinSpeed: 90
 --- !u!1 &1000000311
 GameObject:
   m_ObjectHideFlags: 0
@@ -2425,11 +2419,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 1000000311}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 00a2e7a899f5c4f4099edc4fd7e09e56, type: 3}
+  m_Script: {fileID: 11500000, guid: e83064d89e584409a9215a76d40bc96c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _itemName: Energy Crystal
-  _bonusAmount: 20
+  crystalName: Blue Crystal
+  healAmount: 25
+  spinSpeed: 90
 --- !u!1 &1000000321
 GameObject:
   m_ObjectHideFlags: 0
@@ -2548,11 +2543,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 1000000321}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 00a2e7a899f5c4f4099edc4fd7e09e56, type: 3}
+  m_Script: {fileID: 11500000, guid: e83064d89e584409a9215a76d40bc96c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _itemName: Energy Crystal
-  _bonusAmount: 20
+  crystalName: Blue Crystal
+  healAmount: 25
+  spinSpeed: 90
 --- !u!1 &1000000331
 GameObject:
   m_ObjectHideFlags: 0
@@ -2671,11 +2667,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 1000000331}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 00a2e7a899f5c4f4099edc4fd7e09e56, type: 3}
+  m_Script: {fileID: 11500000, guid: e83064d89e584409a9215a76d40bc96c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _itemName: Energy Crystal
-  _bonusAmount: 20
+  crystalName: Blue Crystal
+  healAmount: 25
+  spinSpeed: 90
 --- !u!1 &1000000341
 GameObject:
   m_ObjectHideFlags: 0
@@ -2794,11 +2791,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 1000000341}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 00a2e7a899f5c4f4099edc4fd7e09e56, type: 3}
+  m_Script: {fileID: 11500000, guid: e83064d89e584409a9215a76d40bc96c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _itemName: Energy Crystal
-  _bonusAmount: 30
+  crystalName: Blue Crystal
+  healAmount: 25
+  spinSpeed: 90
 --- !u!1 &1000000351
 GameObject:
   m_ObjectHideFlags: 0
@@ -2917,11 +2915,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 1000000351}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 00a2e7a899f5c4f4099edc4fd7e09e56, type: 3}
+  m_Script: {fileID: 11500000, guid: e83064d89e584409a9215a76d40bc96c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _itemName: Energy Crystal
-  _bonusAmount: 30
+  crystalName: Blue Crystal
+  healAmount: 25
+  spinSpeed: 90
 --- !u!1 &1000000361
 GameObject:
   m_ObjectHideFlags: 0
@@ -3040,11 +3039,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 1000000361}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 00a2e7a899f5c4f4099edc4fd7e09e56, type: 3}
+  m_Script: {fileID: 11500000, guid: e83064d89e584409a9215a76d40bc96c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _itemName: Mega Crystal
-  _bonusAmount: 50
+  crystalName: Blue Crystal
+  healAmount: 25
+  spinSpeed: 90
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
