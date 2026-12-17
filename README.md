@@ -13,5 +13,13 @@ A small 3D parkour game made in Unity 6. You move a cube through a corridor full
 - **Increases it** = `CrystalPickup` (collecting a crystal calls `Heal`)
 - **Data class** = `CrystalData(name, healAmount)` (normal C# class, created with `new` in `CrystalPickup.Start()`)
 
+## Inheritance (Step 2)
+- **Base class** = `Interactable : MonoBehaviour`
+  - the touch code (`OnTriggerEnter`, `OnCollisionEnter`, `GetComponent`, `Destroy`) is written only once, here
+  - virtual method: `protected virtual void Apply(PlayerController player)`
+  - protected fields for the children: `amount`, `destroyAfterUse`
+- **Child 1** = `Obstacle : Interactable`: overrides `Apply` and calls `player.TakeDamage(amount)`
+- **Child 2** = `CrystalPickup : Interactable`: overrides `Apply`, calls `base.Apply(player)` and then `player.Heal(...)`; it sets `destroyAfterUse = true` so the crystal disappears
+
 ## Scripts
 All scripts are in `Assets/Scripts/`.
