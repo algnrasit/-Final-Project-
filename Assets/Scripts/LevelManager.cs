@@ -19,10 +19,17 @@ public class LevelManager : MonoBehaviour
 
     private void Update()
     {
+        // The track only moves while the player is alive; its speed is the player's run speed.
+        float worldSpeed = 0f;
+        if (player.IsAlive)
+        {
+            worldSpeed = player.MoveSpeed;
+        }
+
         // POLYMORPHISM: the same call, but each object runs its own version of Tick.
         foreach (Interactable item in interactables)
         {
-            item.Tick(Time.deltaTime);
+            item.Tick(Time.deltaTime, worldSpeed);
         }
 
         Keyboard keyboard = Keyboard.current;

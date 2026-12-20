@@ -6,12 +6,12 @@ public class SpeedBoost : Interactable
     [SerializeField] private float bobHeight = 0.25f;
     [SerializeField] private float bobSpeed = 3f;
 
-    private Vector3 startPosition;
+    private float startY;
     private float time;
 
     private void Start()
     {
-        startPosition = transform.position;
+        startY = transform.position.y;
         destroyAfterUse = true;
     }
 
@@ -21,18 +21,20 @@ public class SpeedBoost : Interactable
         Debug.Log("Speed boost! Speed: " + player.MoveSpeed);
     }
 
-    // Override of the virtual Tick: speed pads float up and down.
-    public override void Tick(float deltaTime)
+    // Override of the virtual Tick: move like the parent, and also float up and down.
+    public override void Tick(float deltaTime, float worldSpeed)
     {
+        base.Tick(deltaTime, worldSpeed);
         time += deltaTime;
-        transform.position = startPosition + Vector3.up * Mathf.Sin(time * bobSpeed) * bobHeight;
+        Vector3 position = transform.position;
+        position.y = startY + Mathf.Sin(time * bobSpeed) * bobHeight;
+        transform.position = position;
     }
 
     // Override of ResetState: keep the parent's behaviour, then add our own.
     public override void ResetState()
     {
-        base.ResetState();              // parent: SetActive(true)
+        base.ResetState();              // parent: back to the start position, SetActive(true)
         time = 0f;
-        transform.position = startPosition;
     }
 }

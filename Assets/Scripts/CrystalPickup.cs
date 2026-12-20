@@ -22,9 +22,10 @@ public class CrystalPickup : Interactable
         Debug.Log("Collected " + data.CrystalName);
     }
 
-    // Override of the virtual Tick: crystals spin.
-    public override void Tick(float deltaTime)
+    // Override of the virtual Tick: move like the parent, and also spin.
+    public override void Tick(float deltaTime, float worldSpeed)
     {
+        base.Tick(deltaTime, worldSpeed);
         transform.Rotate(0f, spinSpeed * deltaTime, 0f);
     }
 }
