@@ -2,11 +2,13 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 // MAIN CHARACTER: the cube the player moves with the keyboard.
-// It also owns the PROTECTED VALUE: Health.
-public class PlayerController : MonoBehaviour
+// It also owns the PROTECTED VALUES: Health and MoveSpeed.
+// It implements the IResettable interface, so the level can restart it.
+public class PlayerController : MonoBehaviour, IResettable
 {
     // Values set in the Inspector (private, but visible in Unity thanks to [SerializeField]).
-    [SerializeField] private float moveSpeed = 6f;
+    [SerializeField] private float startSpeed = 6f;
+    [SerializeField] private float maxSpeed = 12f;
     [SerializeField] private float jumpForce = 5f;
     [SerializeField] private int maxHealth = 100;
     [SerializeField] private int startHealth = 100;
@@ -14,9 +16,11 @@ public class PlayerController : MonoBehaviour
 
     // Private fields used while the game runs.
     private int health;
+    private float moveSpeed;
     private int crystalsCollected;
     private Rigidbody rb;
     private Vector3 moveInput;
+    private Vector3 startPosition;
 
     // PROTECTED VALUE with a guard in the setter:
     // health can never go below 0 and never above maxHealth.
@@ -40,6 +44,28 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    // SECOND PROTECTED VALUE with a guard in the setter:
+    // speed can never go below 1 and never above maxSpeed.
+    public float MoveSpeed
+    {
+        get { return moveSpeed; }
+        set
+        {
+            if (value < 1f)
+            {
+                moveSpeed = 1f;
+            }
+            else if (value > maxSpeed)
+            {
+                moveSpeed = maxSpeed;
+            }
+            else
+            {
+                moveSpeed = value;
+            }
+        }
+    }
+
     // CALCULATED PROPERTY (get only): computed from health, not stored.
     public bool IsAlive
     {
@@ -55,9 +81,19 @@ public class PlayerController : MonoBehaviour
     private void Start()
     {
         rb = GetComponent<Rigidbody>();
-        Health = startHealth;
-        crystalsCollected = 0;
+        startPosition = transform.position;
+        ResetState();
         Debug.Log("Game started. Health: " + Health);
+    }
+
+    // From the IResettable interface: back to the start values and the start position.
+    public void ResetState()
+    {
+        Health = startHealth;
+        MoveSpeed = startSpeed;
+        crystalsCollected = 0;
+        transform.position = startPosition;
+        rb.linearVelocity = Vector3.zero;
     }
 
     // Update: read the keyboard every frame.
@@ -98,7 +134,7 @@ public class PlayerController : MonoBehaviour
     // FixedUpdate: move the Rigidbody (physics runs here).
     private void FixedUpdate()
     {
-        Vector3 velocity = moveInput * moveSpeed;
+        Vector3 velocity = moveInput * MoveSpeed;
         velocity.y = rb.linearVelocity.y; // keep gravity / jump speed
         rb.linearVelocity = velocity;
     }
@@ -144,9 +180,10 @@ public class PlayerController : MonoBehaviour
     {
         GUI.Label(new Rect(10, 10, 300, 25), "Health: " + Health + " / " + maxHealth);
         GUI.Label(new Rect(10, 35, 300, 25), "Crystals: " + crystalsCollected);
+        GUI.Label(new Rect(10, 60, 300, 25), "Speed: " + MoveSpeed + " / " + maxSpeed);
         if (!IsAlive)
         {
-            GUI.Label(new Rect(10, 60, 300, 25), "GAME OVER");
+            GUI.Label(new Rect(10, 85, 300, 25), "GAME OVER - press R to restart");
         }
     }
 }
