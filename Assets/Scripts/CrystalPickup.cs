@@ -1,7 +1,7 @@
 using UnityEngine;
 
 // CHILD CLASS 2: a crystal INCREASES the player's health and then disappears.
-// The touch code (OnTriggerEnter, GetComponent, Destroy) is in the base class Interactable.
+// The touch code (OnTriggerEnter, GetComponent, hiding) is in the base class Interactable.
 public class CrystalPickup : Interactable
 {
     [SerializeField] private string crystalName = "Blue Crystal";
@@ -16,14 +16,15 @@ public class CrystalPickup : Interactable
         destroyAfterUse = true;                      // protected field from the base class
     }
 
-    private void Update()
-    {
-        transform.Rotate(0f, spinSpeed * Time.deltaTime, 0f);
-    }
-
     protected override void Apply(PlayerController player)
     {
-        base.Apply(player);            // keep the parent's behaviour (log message)
-        player.Heal(data.HealAmount);  // then add our own behaviour
+        player.Heal(data.HealAmount);
+        Debug.Log("Collected " + data.CrystalName);
+    }
+
+    // Override of the virtual Tick: crystals spin.
+    public override void Tick(float deltaTime)
+    {
+        transform.Rotate(0f, spinSpeed * deltaTime, 0f);
     }
 }

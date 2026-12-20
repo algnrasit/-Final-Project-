@@ -1,21 +1,31 @@
 using UnityEngine;
 
-// BASE CLASS for everything that affects the player when touched.
+// ABSTRACT BASE CLASS for everything that affects the player when touched.
+// "abstract" = you cannot put a plain Interactable in the scene, only its children.
 // All the shared "touch" code is written ONCE here.
-// The child classes (Obstacle, CrystalPickup) only say WHAT happens.
-public class Interactable : MonoBehaviour
+// It also implements the IResettable interface.
+public abstract class Interactable : MonoBehaviour, IResettable
 {
     // protected: the child classes can use these fields, other classes cannot.
-    [SerializeField] protected int amount = 20;   // damage or heal amount
+    [SerializeField] protected int amount = 20;   // damage, heal or speed amount
     protected bool destroyAfterUse = false;      // a child sets this to true if it should disappear
 
-    // VIRTUAL method: the children override it to do something different.
-    protected virtual void Apply(PlayerController player)
+    // ABSTRACT method: no body here. Every child MUST write its own version (override).
+    protected abstract void Apply(PlayerController player);
+
+    // VIRTUAL method: called every frame by LevelManager through a List<Interactable>.
+    // The base version does nothing; a child MAY override it to move or spin.
+    public virtual void Tick(float deltaTime)
     {
-        Debug.Log(gameObject.name + " touched the player.");
     }
 
-    // Used by objects with "Is Trigger" on (crystals).
+    // From the IResettable interface: bring the object back when the level restarts.
+    public virtual void ResetState()
+    {
+        gameObject.SetActive(true);
+    }
+
+    // Used by objects with "Is Trigger" on (crystals, speed pads).
     private void OnTriggerEnter(Collider other)
     {
         Touch(other.gameObject);
@@ -27,7 +37,7 @@ public class Interactable : MonoBehaviour
         Touch(collision.gameObject);
     }
 
-    // Shared code: find the player, call Apply, destroy if needed.
+    // Shared code: find the player, call Apply, hide if needed.
     private void Touch(GameObject other)
     {
         PlayerController player = other.GetComponent<PlayerController>();
@@ -40,7 +50,7 @@ public class Interactable : MonoBehaviour
 
         if (destroyAfterUse)
         {
-            Destroy(gameObject);
+            gameObject.SetActive(false); // hidden, not destroyed, so ResetState can bring it back
         }
     }
 }
