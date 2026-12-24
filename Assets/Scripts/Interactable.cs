@@ -44,13 +44,13 @@ public abstract class Interactable : MonoBehaviour, IResettable
         gameObject.SetActive(true);
     }
 
-    // Used by objects with "Is Trigger" on (crystals, speed pads).
+    // Used by objects with "Is Trigger" on (obstacles, crystals, speed pads).
     private void OnTriggerEnter(Collider other)
     {
         Touch(other.gameObject);
     }
 
-    // Used by solid objects (obstacles).
+    // Same thing for solid objects ("Is Trigger" off). Nothing in the scene is solid now.
     private void OnCollisionEnter(Collision collision)
     {
         Touch(collision.gameObject);

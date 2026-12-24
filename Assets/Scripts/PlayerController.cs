@@ -186,12 +186,13 @@ public class PlayerController : MonoBehaviour, IResettable
     // Very simple on-screen text, no UI setup needed.
     private void OnGUI()
     {
-        GUI.Label(new Rect(10, 10, 300, 25), "Health: " + Health + " / " + maxHealth);
-        GUI.Label(new Rect(10, 35, 300, 25), "Crystals: " + crystalsCollected);
-        GUI.Label(new Rect(10, 60, 300, 25), "Speed: " + MoveSpeed + " / " + maxSpeed);
+        GUI.skin.label.fontSize = 28; // big enough to read on a projector
+        GUI.Label(new Rect(10, 10, 600, 40), "Health: " + Health + " / " + maxHealth);
+        GUI.Label(new Rect(10, 50, 600, 40), "Crystals: " + crystalsCollected);
+        GUI.Label(new Rect(10, 90, 600, 40), "Speed: " + MoveSpeed + " / " + maxSpeed);
         if (!IsAlive)
         {
-            GUI.Label(new Rect(10, 85, 300, 25), "GAME OVER - press R to restart");
+            GUI.Label(new Rect(10, 130, 600, 40), "GAME OVER - press R to restart");
         }
     }
 }
